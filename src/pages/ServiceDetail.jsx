@@ -1,12 +1,12 @@
 import React, { useEffect } from 'react';
-import { useParams, Link } from 'react-router-dom';
+import { useParams, Link } from '@tanstack/react-router';
 import ProcessSection from '../components/ProcessSection';
 import CtaSection from '../components/CtaSection';
 import FaqSection from '../components/FaqSection';
 import ReviewsSection from '../components/ReviewsSection';
 
 export default function ServiceDetail() {
-  const { id } = useParams();
+  const { id } = useParams({ strict: false });
 
   // Basic title formatting from slug
   const title = id ? id.split('-').map(w => w.charAt(0).toUpperCase() + w.slice(1)).join(' ') : 'Service Detail';

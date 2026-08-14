@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Link, NavLink } from 'react-router-dom';
+import { Link } from '@tanstack/react-router';
 
 export default function Header() {
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
@@ -46,12 +46,12 @@ export default function Header() {
           {/* Desktop Nav */}
           <ul className="nav-links" role="menubar">
             <li role="none">
-              <NavLink to="/" className={({ isActive }) => (isActive ? 'active' : '')} role="menuitem">Home</NavLink>
+              <Link to="/" activeProps={{ className: 'active' }} role="menuitem">Home</Link>
             </li>
             <li role="none" className="has-dropdown">
-              <NavLink to="/services" role="menuitem">
+              <Link to="/services" activeProps={{ className: 'active' }} role="menuitem">
                 Services <span className="dropdown-arrow">▾</span>
-              </NavLink>
+              </Link>
               <ul className="dropdown" role="menu">
                 <li role="none"><Link to="/services/cockroach-control" role="menuitem">🪳 Cockroach Control</Link></li>
                 <li role="none"><Link to="/services/termite-control" role="menuitem">🐛 Termite Control</Link></li>
@@ -66,9 +66,9 @@ export default function Header() {
               </ul>
             </li>
             <li role="none" className="has-dropdown">
-              <NavLink to="/locations" role="menuitem">
+              <Link to="/locations" activeProps={{ className: 'active' }} role="menuitem">
                 Locations <span className="dropdown-arrow">▾</span>
-              </NavLink>
+              </Link>
               <ul className="dropdown dropdown-locations" role="menu">
                 <li role="none"><Link to="/pest-control-in/mumbai" role="menuitem">📍 Mumbai</Link></li>
                 <li role="none"><Link to="/pest-control-in/delhi" role="menuitem">📍 Delhi</Link></li>
@@ -86,8 +86,8 @@ export default function Header() {
                 <li role="none"><Link to="/locations" className="view-all" role="menuitem">View All 55+ Locations →</Link></li>
               </ul>
             </li>
-            <li role="none"><NavLink to="/about" role="menuitem">About</NavLink></li>
-            <li role="none"><NavLink to="/contact" role="menuitem">Contact</NavLink></li>
+            <li role="none"><Link to="/about" activeProps={{ className: 'active' }} role="menuitem">About</Link></li>
+            <li role="none"><Link to="/contact" activeProps={{ className: 'active' }} role="menuitem">Contact</Link></li>
           </ul>
 
           {/* CTA Button */}

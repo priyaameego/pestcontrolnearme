@@ -1,5 +1,5 @@
 import React from 'react';
-import { Link } from 'react-router-dom';
+import { Link } from '@tanstack/react-router';
 
 const services = [
   { id: 'cockroach-control', title: 'Cockroach Control', icon: '🪳', image: '/images/Cockroach.png', desc: 'Professional cockroach extermination using advanced gel baiting and spray treatments.' },

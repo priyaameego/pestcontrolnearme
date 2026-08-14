@@ -1,5 +1,5 @@
 import React, { useEffect } from 'react';
-import { useParams, Link } from 'react-router-dom';
+import { useParams, Link } from '@tanstack/react-router';
 import ServicesSection from '../components/ServicesSection';
 import MapSection from '../components/MapSection';
 import CtaSection from '../components/CtaSection';
@@ -7,7 +7,7 @@ import ProcessSection from '../components/ProcessSection';
 import ReviewsSection from '../components/ReviewsSection';
 
 export default function LocationDetail() {
-  const { city } = useParams();
+  const { city } = useParams({ strict: false });
 
   // Basic title formatting from slug
   const cityName = city ? city.split('-').map(w => w.charAt(0).toUpperCase() + w.slice(1)).join(' ') : 'Your City';

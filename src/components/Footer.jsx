@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { Link } from 'react-router-dom';
+import { Link } from '@tanstack/react-router';
 
 export default function Footer() {
   const [showScrollTop, setShowScrollTop] = useState(false);
